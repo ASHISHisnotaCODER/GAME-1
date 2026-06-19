@@ -1,0 +1,644 @@
+/* ===== TBX PFS — style.css =====
+   Industry-level mobile-first responsive design.
+   Desktop: centered card layout with HUD/bottom bars.
+   Mobile:  fullscreen immersive game with floating HUD overlays,
+            like PUBG Mobile / Call of Duty Mobile.
+   ================================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap');
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --hud-bg: rgba(0, 0, 0, 0.55);
+  --hud-border: rgba(255, 255, 255, 0.08);
+  --glass: rgba(15, 15, 30, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --accent: #5db0f5;
+  --accent-glow: rgba(93, 176, 245, 0.35);
+  --fire-color: #e24b4a;
+  --fire-glow: rgba(226, 75, 74, 0.4);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: #08080f;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   DESKTOP LAYOUT (Fullscreen Web Game)
+   ══════════════════════════════════════════════════════════════════ */
+
+#gc-wrap {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: #0d0d1a;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── HUD ── */
+#hud {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background: rgba(0, 0, 0, 0.75);
+  border-bottom: 1px solid var(--hud-border);
+}
+.hud-left {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.hbadge {
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .3px;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+.hp   { background: rgba(30, 58, 18, 0.85); color: #7ed348; }
+.ammo { background: rgba(18, 35, 58, 0.85); color: #5db0f5; }
+.kl   { background: rgba(42, 18, 64, 0.85); color: #cf7ef5; }
+#timer {
+  font-size: 16px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Game Canvas Wrapper ── */
+#wrap { 
+  flex: 1;
+  position: relative; 
+  background: #08080f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  min-width: 0;
+}
+canvas { 
+  display: block; 
+  cursor: crosshair; 
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* ── Kill Feed ── */
+#kf {
+  position: absolute;
+  right: 9px; top: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+  z-index: 10;
+}
+.ke {
+  background: rgba(0, 0, 0, 0.72);
+  border-radius: 4px;
+  padding: 3px 9px;
+  font-size: 11px;
+  color: #fff;
+  border-left: 2px solid #e24b4a;
+  animation: kfSlide .22s ease;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+@keyframes kfSlide {
+  from { opacity: 0; transform: translateX(18px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Damage Flash ── */
+#dmg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(226, 75, 74, 0);
+  transition: background .08s;
+  z-index: 5;
+}
+
+/* ── Overlay (Start / Game Over) ── */
+#ov {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 20;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.ov-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 32px 24px;
+  text-align: center;
+}
+#ov h2 {
+  color: #fff;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  text-shadow: 0 0 30px rgba(93, 176, 245, 0.3);
+}
+#ov p {
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 12px;
+  max-width: 300px;
+  line-height: 1.7;
+}
+.mob-hint  { display: none; }
+.desk-hint { display: block; }
+
+#playBtn {
+  padding: 12px 36px;
+  border-radius: 10px;
+  border: none;
+  background: linear-gradient(135deg, #378add, #5db0f5);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  letter-spacing: .5px;
+  transition: transform .12s, box-shadow .12s;
+  box-shadow: 0 4px 20px rgba(55, 138, 221, 0.4);
+}
+#playBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 28px rgba(55, 138, 221, 0.55);
+}
+#playBtn:active { transform: scale(0.97); }
+
+/* ── Reload Bar ── */
+#reloadBar {
+  height: 3px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+#reloadFill {
+  height: 100%;
+  background: linear-gradient(90deg, #378add, #5db0f5);
+  width: 0%;
+  transition: none;
+}
+
+/* ── Bottom Bar ── */
+#bot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 14px;
+  background: rgba(0, 0, 0, 0.75);
+  border-top: 1px solid var(--hud-border);
+  gap: 10px;
+}
+#wpnDisplay {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  min-width: 0;
+}
+#wpnIcon {
+  width: 34px; height: 34px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+#wpnName { font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; }
+#wpnStat { font-size: 10px; color: rgba(255, 255, 255, 0.38); white-space: nowrap; margin-top: 1px; }
+
+/* Weapon selector */
+#wpnSel { position: relative; }
+#selBtn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: background .12s;
+}
+#selBtn:hover { background: rgba(255, 255, 255, 0.12); }
+
+/* Dropdown */
+#dropdown {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  right: 0;
+  background: rgba(20, 20, 40, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 6px;
+  display: none;
+  z-index: 99;
+  width: 310px;
+  max-height: 300px;
+  overflow-y: auto;
+  box-shadow: 0 -12px 40px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+#dropdown.open { display: block; }
+#dropdown::-webkit-scrollbar { width: 4px; }
+#dropdown::-webkit-scrollbar-track { background: transparent; }
+#dropdown::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.12); border-radius: 4px; }
+
+.wpn-row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background .1s;
+  border: 1px solid transparent;
+}
+.wpn-row:hover { background: rgba(93, 176, 245, 0.08); }
+.wpn-row.sel { background: rgba(93, 176, 245, 0.12); border-color: rgba(93, 176, 245, 0.25); }
+
+.wico {
+  width: 28px; height: 28px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.wico svg { width: 18px; height: 18px; }
+
+.wlabel { flex: 1; min-width: 0; }
+.wlabel b { font-size: 11px; color: #fff; font-weight: 700; display: block; }
+.wlabel span { font-size: 10px; color: rgba(255, 255, 255, 0.35); }
+
+.wtier {
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  letter-spacing: .5px;
+}
+.t-s { background: #2a1240; color: #cf7ef5; }
+.t-a { background: #12233a; color: #5db0f5; }
+.t-b { background: #1e3a12; color: #7ed348; }
+.t-c { background: #3a2000; color: #fac775; }
+
+#ctrl { font-size: 10px; color: rgba(255, 255, 255, 0.22); white-space: nowrap; }
+
+
+/* ══════════════════════════════════════════════════════════════════
+   TOUCH CONTROLS (hidden on desktop)
+   ══════════════════════════════════════════════════════════════════ */
+
+#touchControls {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* ── Joystick ── */
+#joystickZone {
+  position: absolute;
+  left: 20px;
+  bottom: calc(24px + var(--safe-bottom));
+  width: 130px;
+  height: 130px;
+  pointer-events: auto;
+  touch-action: none;
+}
+#joystickBase {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(93,176,245,0.06) 0%, rgba(255,255,255,0.03) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.3);
+}
+#joystickKnob {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, rgba(140, 200, 255, 0.5), rgba(93, 176, 245, 0.35));
+  border: 2px solid rgba(93, 176, 245, 0.6);
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow:
+    0 0 16px rgba(93, 176, 245, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+/* ── Action Cluster (right side) ── */
+#actionCluster {
+  position: absolute;
+  right: 20px;
+  bottom: calc(24px + var(--safe-bottom));
+  pointer-events: auto;
+  touch-action: none;
+
+  /* Grid layout for buttons — like CoD mobile */
+  display: grid;
+  grid-template-columns: 48px 48px;
+  grid-template-rows: 48px 48px;
+  gap: 10px;
+  align-items: center;
+  justify-items: center;
+}
+
+.touch-btn {
+  border: none;
+  border-radius: 50%;
+  font-weight: 800;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.06s ease-out, box-shadow 0.06s;
+  touch-action: none;
+  position: relative;
+}
+.touch-btn:active { transform: scale(0.92); }
+
+/* Fire button — big, spans both columns */
+#fireBtn {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  width: 80px;
+  height: 80px;
+  justify-self: center;
+  background: radial-gradient(circle at 40% 40%, rgba(255, 100, 90, 0.65), rgba(226, 75, 74, 0.4));
+  border: 2.5px solid rgba(226, 75, 74, 0.6);
+  color: #fff;
+  font-size: 22px;
+  box-shadow:
+    0 0 24px var(--fire-glow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+#fireBtn.firing {
+  background: radial-gradient(circle at 40% 40%, rgba(255, 120, 100, 0.9), rgba(226, 75, 74, 0.7));
+  border-color: rgba(255, 100, 90, 0.85);
+  box-shadow: 0 0 36px rgba(226, 75, 74, 0.6);
+  transform: scale(0.95);
+}
+
+/* Weapon switch buttons */
+.switch-btn {
+  grid-row: 2;
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.switch-btn:active {
+  background: rgba(93, 176, 245, 0.2);
+  border-color: rgba(93, 176, 245, 0.4);
+}
+
+#prevWpnBtn { grid-column: 1; }
+#nextWpnBtn { grid-column: 2; }
+
+/* Reload button — positioned above the fire cluster */
+#reloadBtn {
+  position: absolute;
+  right: 20px;
+  bottom: calc(190px + var(--safe-bottom));
+  width: 50px;
+  height: 50px;
+  background: rgba(55, 138, 221, 0.3);
+  border: 1.5px solid rgba(55, 138, 221, 0.45);
+  color: #fff;
+  font-size: 14px;
+  pointer-events: auto;
+  touch-action: none;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 0 12px rgba(55, 138, 221, 0.2);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.06s;
+}
+#reloadBtn:active {
+  transform: scale(0.92);
+  background: rgba(55, 138, 221, 0.55);
+}
+
+
+/* ══════════════════════════════════════════════════════════════════
+   MOBILE RESPONSIVE — The magic happens here
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── Generic narrow screens (like resized desktop window) ── */
+@media (max-width: 680px) {
+  #ctrl { display: none; }
+  #hud { padding: 6px 10px; }
+  .hbadge { padding: 2px 8px; font-size: 10px; }
+  #bot { padding: 6px 10px; gap: 8px; flex-wrap: wrap; }
+  #wpnIcon { width: 30px; height: 30px; }
+  #wpnName { font-size: 11px; }
+  #wpnStat { font-size: 9px; }
+  #selBtn { padding: 4px 10px; font-size: 10px; }
+  
+  #ov h2 { font-size: 24px; }
+  #playBtn { padding: 10px 30px; font-size: 14px; }
+}
+
+@media (max-width: 420px) {
+  #bot { justify-content: center; }
+  #wpnDisplay { flex: none; width: 100%; justify-content: center; }
+}
+
+/* ── Touch devices AND narrow screens: go fullscreen immersive ── */
+@media (hover: none) and (pointer: coarse), (max-width: 680px) {
+  body {
+    align-items: stretch;
+    justify-content: stretch;
+  }
+
+  #gc-wrap {
+    width: 100% !important;
+    max-width: none !important;
+    height: 100vh;
+    height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* HUD floats on top of canvas */
+  #hud {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    z-index: 15;
+    padding: 8px 12px;
+    padding-top: calc(8px + env(safe-area-inset-top, 0px));
+    background: linear-gradient(180deg, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0) 100%);
+    border-bottom: none;
+  }
+
+  /* Canvas fills the entire screen */
+  #wrap {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+  }
+  canvas {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover;
+    cursor: default;
+  }
+
+  /* Bottom bar floats on top */
+  #bot {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    z-index: 15;
+    padding: 6px 12px;
+    padding-bottom: calc(6px + var(--safe-bottom));
+    background: linear-gradient(0deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0) 100%);
+    border-top: none;
+  }
+  #ctrl { display: none; }
+
+  /* Reload bar floats */
+  #reloadBar {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    z-index: 16;
+    height: 3px;
+  }
+
+  /* Show touch controls */
+  #touchControls { display: block; }
+
+  /* Hint swap */
+  .mob-hint  { display: block !important; }
+  .desk-hint { display: none !important; }
+
+  /* Overlay styling for mobile */
+  #ov {
+    z-index: 50;
+  }
+  .ov-inner {
+    padding: 40px 20px;
+  }
+  #ov h2 { font-size: 24px; }
+  #ov p { font-size: 13px; max-width: 260px; }
+  #playBtn {
+    padding: 14px 44px;
+    font-size: 16px;
+    border-radius: 12px;
+  }
+
+  /* Dropdown on mobile */
+  #dropdown {
+    position: fixed;
+    bottom: 60px;
+    right: 12px;
+    left: 12px;
+    width: auto;
+    max-height: 50vh;
+    border-radius: 14px;
+    z-index: 120;
+  }
+}
+
+/* ── Small phones (portrait, ≤ 420px) ── */
+@media (max-width: 420px) and (hover: none) and (pointer: coarse) {
+  .hbadge { padding: 2px 7px; font-size: 10px; }
+  #timer { font-size: 10px; }
+
+  #wpnIcon { width: 28px; height: 28px; }
+  #wpnName { font-size: 11px; }
+  #wpnStat { font-size: 9px; }
+  #selBtn { padding: 4px 10px; font-size: 10px; }
+
+  #joystickZone { width: 110px; height: 110px; left: 14px; }
+  #joystickKnob { width: 44px; height: 44px; }
+
+  #actionCluster { right: 14px; }
+  #fireBtn { width: 70px; height: 70px; }
+  .switch-btn { width: 40px; height: 40px; font-size: 12px; }
+  #reloadBtn { right: 14px; bottom: calc(170px + var(--safe-bottom)); width: 44px; height: 44px; }
+}
+
+/* ── Landscape phones ── */
+@media (max-height: 500px) and (hover: none) and (pointer: coarse) {
+  #hud { padding: 4px 10px; }
+  .hbadge { padding: 2px 6px; font-size: 9px; }
+
+  #bot { padding: 4px 10px; }
+  #wpnIcon { width: 24px; height: 24px; }
+  #wpnName { font-size: 10px; }
+  #wpnStat { font-size: 8px; }
+  #selBtn { padding: 3px 8px; font-size: 9px; }
+
+  #joystickZone { width: 100px; height: 100px; bottom: 14px; left: 14px; }
+  #joystickKnob { width: 40px; height: 40px; }
+
+  #actionCluster { right: 14px; bottom: 14px; gap: 6px; grid-template-columns: 40px 40px; grid-template-rows: 40px 40px; }
+  #fireBtn { width: 64px; height: 64px; }
+  .switch-btn { width: 36px; height: 36px; font-size: 11px; }
+  #reloadBtn { right: 14px; bottom: 140px; width: 40px; height: 40px; }
+}
+
+/* ── Desktop tablets (non-touch, 600-720px) ── */
+@media (max-width: 720px) and (hover: hover) {
+  body { padding: 8px; }
+  #gc-wrap { border-radius: 10px; }
+}

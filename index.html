@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>TBX PFS — Top Down Shooter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="gc-wrap">
+    <!-- Floating HUD — sits on top of canvas on mobile -->
+    <div id="hud">
+      <div class="hud-left">
+        <span class="hbadge hp">❤ <span id="hpV">100</span></span>
+        <span class="hbadge ammo">⬡ <span id="amV">30</span>/<span id="amM">30</span></span>
+        <span class="hbadge kl">☠ <span id="klV">0</span></span>
+      </div>
+      <div id="timer">01:30</div>
+    </div>
+
+    <div id="wrap">
+      <canvas id="gc" width="680" height="370"></canvas>
+      <div id="kf"></div>
+      <div id="dmg"></div>
+      <div id="ov">
+        <div class="ov-inner">
+          <h2>☆ TBX PFS</h2>
+          <p class="desk-hint">WASD move · Mouse aim &amp; shoot · R reload · Q/E cycle weapons</p>
+          <p class="mob-hint">Joystick to move · Auto-aim · Tap 🔥 to fire</p>
+          <button id="playBtn">Play</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="reloadBar"><div id="reloadFill"></div></div>
+
+    <!-- Bottom weapon bar -->
+    <div id="bot">
+      <div id="wpnDisplay">
+        <div id="wpnIcon">
+          <svg id="curIco" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"
+               style="color:#fac775;width:22px;height:22px"></svg>
+        </div>
+        <div id="wpnInfo">
+          <div id="wpnName">AK-47</div>
+          <div id="wpnStat">DMG 22 · AUTO · 30 rds</div>
+        </div>
+      </div>
+
+      <div id="wpnSel">
+        <button id="selBtn">
+          ⚔ Weapons
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               style="width:13px;height:13px;opacity:.6"><polyline points="18 15 12 9 6 15"/></svg>
+        </button>
+        <div id="dropdown"></div>
+      </div>
+
+      <div id="ctrl">WASD · Mouse · R reload · Q/E switch</div>
+    </div>
+  </div>
+
+  <!-- ═══ Mobile Touch Controls ═══ -->
+  <div id="touchControls">
+    <!-- Virtual Joystick -->
+    <div id="joystickZone">
+      <div id="joystickBase">
+        <div id="joystickKnob"></div>
+      </div>
+    </div>
+
+    <!-- Right-side action cluster -->
+    <div id="actionCluster">
+      <!-- Weapon switch -->
+      <button class="touch-btn switch-btn" id="prevWpnBtn">◀</button>
+      <button class="touch-btn switch-btn" id="nextWpnBtn">▶</button>
+      <!-- Fire -->
+      <button class="touch-btn" id="fireBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round" style="width:28px;height:28px">
+          <circle cx="12" cy="12" r="3"/>
+          <line x1="12" y1="2" x2="12" y2="6"/>
+          <line x1="12" y1="18" x2="12" y2="22"/>
+          <line x1="2" y1="12" x2="6" y2="12"/>
+          <line x1="18" y1="12" x2="22" y2="12"/>
+        </svg>
+      </button>
+      <!-- Reload -->
+      <button class="touch-btn" id="reloadBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px">
+          <polyline points="23 4 23 10 17 10"/>
+          <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <script src="weapons.js"></script>
+  <script src="map.js"></script>
+  <script src="game.js"></script>
+  <script src="touch.js"></script>
+</body>
+</html>
