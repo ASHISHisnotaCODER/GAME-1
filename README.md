@@ -1,65 +1,42 @@
-# TBX PFS — Final Build
+# GHOST-HERO SHOOTING GAME
 
-A browser-based top-down shooter with 12 weapons and a dropdown weapon selector.
+A fast-paced, top-down 2D web shooter featuring fluid mechanics, an immersive responsive mobile design, and seamless cross-platform playability.
 
-## Files (open index.html to play — no server needed)
+## Features
 
-| File         | Purpose                                              |
-|--------------|------------------------------------------------------|
-| index.html   | Main page — loads all other files                    |
-| style.css    | All visual styling (HUD, dropdown, overlays, layout) |
-| weapons.js   | 12 weapon definitions with SVG icons and tier ranks  |
-| map.js       | Arena wall layout + enemy types + bot names          |
-| game.js      | Full game engine — loop, AI, physics, rendering      |
-| README.md    | This file                                            |
+- **Cross-Platform Controls:** 
+  - **Desktop:** Classic WASD movement and precise mouse aiming.
+  - **Mobile:** Premium touch interface featuring a virtual glassmorphism joystick, auto-aim capabilities, and responsive touch-cluster buttons for firing, reloading, and switching weapons.
+- **Industry-Level Responsive UI:** The game intelligently shifts from a sleek desktop card layout to an immersive, fullscreen floating HUD on mobile devices.
+- **Dynamic Weapons System:** Multiple weapons (e.g., AK-47, Shotgun, Sniper) with unique stats, fire rates, spread, and reload mechanics.
+- **Engaging Gameplay:** Enemy tracking, health/ammo management, bullet physics, collision detection, and a reactive kill-feed.
 
-## How to Run
+## How to Play
 
-1. Put all 6 files in the same folder.
-2. Open index.html in Chrome, Firefox, or Edge.
-3. No install, no server, runs 100% offline.
+### Desktop
+- **Move:** `W` `A` `S` `D` or Arrow Keys
+- **Aim & Shoot:** Mouse movement to aim, Left Click to fire
+- **Reload:** `R`
+- **Switch Weapons:** `Q` / `E`
 
-## Controls
+### Mobile & Touch Devices
+- **Move:** Drag the virtual joystick on the bottom left.
+- **Shoot:** Tap or hold the large Fire button on the bottom right.
+- **Reload:** Tap the Reload button above the fire cluster.
+- **Switch Weapons:** Use the `◀` and `▶` buttons in the action cluster.
+- *(Note: Mobile features smart auto-aiming to the nearest enemy for seamless gameplay).*
 
-| Input       | Action                         |
-|-------------|--------------------------------|
-| W A S D     | Move player                    |
-| Mouse       | Aim                            |
-| Left Click  | Shoot (hold for auto weapons)  |
-| R           | Reload                         |
-| Q / E       | Cycle through weapons          |
-| Dropdown    | Pick any of the 12 weapons     |
+## Development
 
-## Weapon Roster
+Built entirely with standard web technologies (Vanilla JavaScript, HTML5 Canvas, and CSS3) without external game engine dependencies.
 
-| #  | Name          | Tier | Type      | DMG   | Ammo | Special            |
-|----|---------------|------|-----------|-------|------|--------------------|
-| 1  | AK-47         | A    | Auto      | 22    | 30   |                    |
-| 2  | M4A1          | A    | Auto      | 19    | 30   |                    |
-| 3  | Shotgun       | B    | Semi      | 14×6  | 6    | 6 pellets          |
-| 4  | Double Barrel | B    | Semi      | 20×8  | 2    | 8 pellets          |
-| 5  | Pistol        | B    | Semi      | 35    | 12   |                    |
-| 6  | Deagle        | S    | Semi      | 55    | 7    |                    |
-| 7  | SMG           | A    | Auto      | 14    | 40   |                    |
-| 8  | MP5           | A    | Auto      | 17    | 35   |                    |
-| 9  | Sniper        | S    | Semi      | 90    | 5    |                    |
-| 10 | AWP           | S    | Semi      | 120   | 5    |                    |
-| 11 | RPG           | S    | Semi      | 80    | 3    | Splash radius 45px |
-| 12 | Minigun       | C    | Auto      | 10    | 100  | 800ms spin-up      |
+- `index.html`: Core structure and UI markup.
+- `style.css`: Comprehensive responsive styling, immersive UI components, and CSS Grid touch buttons.
+- `game.js`: The main render loop, collision logic, entity management, and game state.
+- `map.js`: Game arena layout, walls, and obstacle generation.
+- `weapons.js`: Weapon definitions, stats, and configurations.
+- `touch.js`: Modern Pointer Events-based input handling for universal touch and mouse controls.
 
-## Enemy Types
+## Running the Game
 
-| Type   | HP  | Speed     | Kills rewarded |
-|--------|-----|-----------|----------------|
-| Grunt  | 60  | Fast      | 1              |
-| Heavy  | 100 | Slow      | 2              |
-| Runner | 40  | Very fast | 1              |
-
-Spawn rate increases as your kill count rises.
-
-## Customising
-
-- Add a weapon → open weapons.js, copy any entry, change the values.
-- Redesign the map → open map.js, edit the WALLS array ({x,y,w,h} rects).
-- Add enemy type → open map.js, add an entry to ENEMY_TYPES.
-- Change difficulty curve → open game.js, find `Math.max(900 - kills * 28, 320)` and tweak.
+Simply open `index.html` in any modern web browser to start playing immediately.
